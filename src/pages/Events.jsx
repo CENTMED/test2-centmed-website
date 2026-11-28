@@ -3,16 +3,17 @@ import { motion } from "framer-motion"; // Import motion from framer-motion
 import { Link } from "react-router-dom"; // Import for NY Workshop page
 
 import "./Events.css";
+import EventsTabs from "../components/EventsTabs.jsx";
 import ScrollProgress from "../components/ScrollProgress.jsx";
-// import { CalendarDays, Users, University } from "lucide-react";
 import { CalendarDays, Users, University, Clock3, MapPin, X} from "lucide-react";
+
 import AliAsgarBhagatImage from "../assets/AliAsgarBhagat_image.jpg";
 import SamuelTangImage from "../assets/SamuelTang_image.jpg";
 import QiaoquiangGanImage from "../assets/QiaoqiangGan_image.jpg";
 import DrAdamKhalifa from "../assets/DrAdamKhalifa.png";
 import ChulKimKAIST from "../assets/ChulKimKAIST.jpg";
-import nyHeroImage from "../assets/workshop_ny_header.png";
-import investigatorMeetingFlyer from "../assets/Centmed-Event-Oct-2026.png";
+import nyHeroImage from "../assets/workshop_ny_header.png"
+import investigatorMeetingImage from "../assets/IvestigatorMeeting-Image-Oct-2026.png";
 import PaulDowneyImage from "../assets/PaulDowneyImage.png";
 import KindaKhalafImage from "../assets/KindaKhalafImage.png"; 
 
@@ -49,12 +50,11 @@ const eventData = [
         speaker: "CENTMED Researchers",
         date: "October 26, 2026",
         university: "NYU Abu Dhabi, A6, StartAD Meeting Room",
-        image: investigatorMeetingFlyer,
-        detailsLink: "/events",
+        image: investigatorMeetingImage,
     },
     {
         category: "Workshops",
-        title: "Medical Devices and Implants Workshop",
+        title: "Medical Device Innovation Workshop",
         speaker: "NYU Langone Health + NYU Tandon + NYU Abu Dhabi (NYUAD)",
         date: "March 18, 2026",
         university: "19 Washington Square North, New York",
@@ -103,7 +103,6 @@ const eventData = [
     },
 ];
 
-// changed the block below entirely T^T
 const Events = () => {
     const [selectedEvent, setSelectedEvent] = useState(null);
     const modalRef = React.useRef(null);
@@ -142,6 +141,7 @@ const Events = () => {
             <ScrollProgress />
 
             <h1 className="events-title">Events</h1>
+            <EventsTabs />
 
             <div className="events-list">
                 {eventData.map((event, index) => (
@@ -305,4 +305,3 @@ const Events = () => {
 };
 
 export default Events;
-
