@@ -14,6 +14,7 @@ import People from "./pages/People.jsx";
 import Publications from "./pages/Publications.jsx";
 import News from "./pages/News.jsx";
 import Events from "./pages/Events.jsx";
+import Gallery from "./pages/Gallery.jsx";
 import Careers from "./pages/Careers.jsx";
 import LoadingScreen from "./components/LoadingScreen";
 import Footer from './components/Footer.jsx';
@@ -34,29 +35,28 @@ function App() {
   }, []);
 
   return isLoading ? (
-  <LoadingScreen />
+    <LoadingScreen />
   ) : (
     <Router>
       <ScrollToTop />
       <Navbar />
-      <main className="site-content">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/research" element={<Research />} />
-          <Route path="/research/metabolic" element={<MetabolicCluster />} />
-          <Route path="/research/cardiovascular" element={<CardiovascularCluster />} />
-          <Route path="/research/neurological" element={<NeurologicalCluster />} />
-          <Route path="/people" element={<People />} />
-          <Route path="/publications" element={<Publications />} />
-          <Route path="/news" element={<News />} />
-          <Route path="/events" element={<Events />} />
-          <Route path="/careers" element={<Careers />} />
-          <Route path="/events/medical-devices-implants-workshop-2026-03-18" element={<WorkshopNY />} />
-        </Routes>
-      </main>
-    <Footer />
-  </Router>
-);
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/research" element={<Research />} />
+        <Route path="/research/metabolic" element={<MetabolicCluster />} /> {/* Add the new route */}
+        <Route path="/research/cardiovascular" element={<CardiovascularCluster />} />
+        <Route path="/research/neurological" element={<NeurologicalCluster />} />
+        <Route path="/people" element={<People />} />
+        <Route path="/publications" element={<Publications />} />
+        <Route path="/news" element={<News />} />
+        <Route path="/events" element={<Events />} />
+        <Route path="/events/gallery" element={<Gallery />} />
+        <Route path="/events/medical-devices-implants-workshop-2026-03-18" element={<WorkshopNY />} />
+        <Route path="/careers" element={<Careers />} />
+      </Routes>
+      <Footer />
+    </Router>
+  );
 }
 
 export default App;
