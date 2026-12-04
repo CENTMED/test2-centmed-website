@@ -1,0 +1,607 @@
+.events-container {
+    width: 100%;
+    padding: 40px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.events-title {
+    font-weight: bold;
+    margin-top: 3rem;
+    margin-bottom: 3rem;
+    position: relative;
+    display: inline-block;
+}
+
+.events-title::after {
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    width: 90px;
+    height: 4px;
+    background-color: var(--teal);
+    transform: translateX(-50%);
+    border-radius: 2px;
+}
+
+.events-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+}
+
+.event-card {
+    display: flex;
+    align-items: center;
+    background: white;
+    border-radius: 17px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 90%;
+    min-width: 850px;
+    max-width: 800px;
+    padding: 25px;
+    text-align: left;
+}
+
+.event-info {
+    flex: 1;
+
+}
+
+.event-category {
+    font-size: 1.1rem;
+    color: gray;
+    margin: 0;
+}
+
+.event-title {
+    font-size: 1.6rem;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.event-speaker,
+.event-date {
+    font-size: 1rem;
+
+}
+
+.event-image {
+    width: 30%;
+    height: 220px;
+    border-radius: 10px;
+    object-fit: cover;
+    margin-left: 20px;
+}
+
+.event-speaker svg,
+.event-date svg,
+.event-university svg {
+    vertical-align: middle;
+    margin-right: 7px;
+}
+
+.event-university svg {
+    vertical-align: -5px;
+    /* Adjust this value if needed */
+}
+
+/* Mobile Responsive Media Queries - Add these to your Events.css file */
+
+/* Tablet styles (768px and below) */
+@media screen and (max-width: 768px) {
+    .events-container {
+        padding: 20px;
+    }
+
+    .events-title {
+        font-size: 2.5rem;
+    }
+
+    .event-card {
+        width: 95%;
+        min-width: unset;
+        max-width: 100%;
+        padding: 20px;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .event-info {
+        margin-bottom: 20px;
+    }
+
+    .event-title {
+        font-size: 1.4rem;
+    }
+
+    .event-category {
+        font-size: 1rem;
+    }
+
+    .event-speaker,
+    .event-date,
+    .event-university {
+        font-size: 0.95rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 8px 0;
+    }
+
+    .event-image {
+        width: 100%;
+        height: 200px;
+        margin-left: 0;
+        margin-top: 10px;
+    }
+}
+
+/* Mobile styles (480px and below) */
+@media screen and (max-width: 480px) {
+
+
+    .events-title::after {
+        width: 60px;
+        height: 3px;
+    }
+
+    .events-list {
+        gap: 15px;
+    }
+
+    .event-card {
+        width: 100%;
+        padding: 15px;
+        border-radius: 12px;
+    }
+
+    .event-info {
+        margin-bottom: 15px;
+    }
+
+    .event-category {
+        font-size: 0.9rem;
+    }
+
+    .event-title {
+        font-size: 1.2rem;
+        margin: 8px 0;
+        line-height: 1.3;
+    }
+
+    .event-speaker,
+    .event-date,
+    .event-university {
+        font-size: 0.9rem;
+        margin: 6px 0;
+        justify-content: flex-start;
+        text-align: left;
+    }
+
+    .event-speaker svg,
+    .event-date svg,
+    .event-university svg {
+        margin-right: 8px;
+        flex-shrink: 0;
+    }
+
+    .event-image {
+        height: 180px;
+        border-radius: 8px;
+    }
+}
+
+/* Extra small mobile styles (360px and below) */
+@media screen and (max-width: 360px) {
+    .events-container {
+        padding: 10px;
+    }
+
+    .events-title {
+        font-size: 1.6rem;
+        margin-top: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .events-title::after {
+        width: 50px;
+        height: 2px;
+    }
+
+    .events-list {
+        gap: 12px;
+    }
+
+    .event-card {
+        padding: 12px;
+        border-radius: 10px;
+    }
+
+    .event-info {
+        margin-bottom: 12px;
+    }
+
+    .event-category {
+        font-size: 0.8rem;
+    }
+
+    .event-title {
+        font-size: 1.1rem;
+        margin: 6px 0;
+        line-height: 1.2;
+    }
+
+    .event-speaker,
+    .event-date,
+    .event-university {
+        font-size: 0.8rem;
+        margin: 5px 0;
+    }
+
+    .event-speaker svg,
+    .event-date svg,
+    .event-university svg {
+        width: 18px;
+        height: 18px;
+        margin-right: 6px;
+    }
+
+    .event-image {
+        height: 150px;
+        border-radius: 6px;
+    }
+}
+
+/* Landscape mobile orientation */
+@media screen and (max-width: 768px) and (orientation: landscape) {
+    .event-card {
+        flex-direction: row;
+        text-align: left;
+    }
+
+    .event-info {
+        margin-bottom: 0;
+        margin-right: 15px;
+    }
+
+    .event-speaker,
+    .event-date,
+    .event-university {
+        justify-content: flex-start;
+    }
+
+    .event-image {
+        width: 40%;
+        height: 160px;
+        margin-left: 15px;
+        margin-top: 0;
+    }
+}
+
+/* ======================================
+   EVENT SCHEDULE MODAL START
+   ====================================== */
+
+/* Button inside existing event card */
+
+.event-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.event-schedule-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 24px;
+    background: var(--purple, #590090);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.event-schedule-button:hover {
+    background: #39006d;
+}
+
+/* Centered modal */
+
+.schedule-modal {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(90%, 760px);
+    max-height: 85vh;
+    padding: 0;
+    border: none;
+    border-radius: 18px;
+    background: white;
+    color: #23384b;
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.2);
+    overflow-y: auto;
+    text-align: left;
+    box-sizing: border-box;
+}
+
+.schedule-modal::backdrop {
+    background: rgba(20, 10, 45, 0.65);
+    backdrop-filter: blur(4px);
+}
+
+/* Modal heading */
+
+.schedule-modal-content {
+    padding: 32px;
+}
+
+.schedule-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #e9e3f0;
+}
+
+.schedule-modal-category {
+    color: var(--purple, #590090);
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin: 0 0 8px;
+}
+
+.schedule-modal-header h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #23384b;
+    margin: 0 0 8px;
+}
+
+.schedule-modal-subtitle {
+    font-size: 0.95rem;
+    color: #667085;
+    margin: 0;
+}
+
+.schedule-modal-content {
+    position: relative;
+}
+
+.schedule-modal-close {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    background-color: #f1e8fa;
+    color: #590090;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.schedule-modal-close svg {
+    display: block;
+    width: 24px;
+    height: 24px;
+    stroke: currentColor;
+}
+
+.schedule-modal-close:hover {
+    background-color: #e3d1f3;
+}
+
+.schedule-modal-header {
+    padding-right: 48px;
+}
+
+
+/* Schedule rows */
+
+.schedule-modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 24px;
+}
+
+.schedule-row {
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr);
+    gap: 20px;
+    padding: 18px;
+    background: #faf8fd;
+    border-radius: 12px;
+    border-left: 4px solid #e5d6f0;
+}
+
+.schedule-row-time {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    color: var(--purple, #590090);
+    font-weight: 600;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.schedule-row-time svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.schedule-row-details h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: #23384b;
+    margin: 0 0 6px;
+}
+
+.schedule-row-details p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #667085;
+    margin: 0 0 10px;
+}
+
+.schedule-row-location {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #667085;
+    font-size: 0.85rem;
+}
+
+.schedule-row-location svg {
+    color: var(--purple, #590090);
+    flex-shrink: 0;
+}
+/* Talk subtitle in event information modal */
+
+.schedule-modal-talk-subtitle {
+    font-size: 1rem;
+    line-height: 1.6;
+    font-weight: 400;
+    color: #596575;
+    margin: 10px 0 16px;
+}
+
+.schedule-modal-agenda-heading {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--purple);
+    margin: 24px 0 0;
+}
+
+/* Highlight the main public seminar */
+
+.schedule-row-highlight {
+    background: #f2eafa;
+    border-left-color: var(--purple, #590090);
+}
+
+.schedule-row-highlight h3 {
+    color: var(--purple, #590090);
+}
+
+/* Keyboard accessibility */
+
+.event-schedule-button:focus-visible,
+.schedule-modal-close:focus-visible {
+    outline: 3px solid var(--teal, #0098a8);
+    outline-offset: 3px;
+}
+
+.event-abstract h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--purple);
+    margin: 0 0 14px;
+}
+
+.event-abstract p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #596575;
+    margin: 0;
+
+    white-space: pre-wrap;
+    tab-size: 4;
+}
+
+/* Mobile layout */
+
+@media screen and (max-width: 768px) {
+    .schedule-modal {
+        width: 94%;
+        max-height: 90vh;
+        border-radius: 14px;
+    }
+
+    .schedule-modal-content {
+        padding: 22px;
+    }
+
+    .schedule-modal-header h2 {
+        font-size: 1.45rem;
+    }
+
+    .schedule-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 15px;
+    }
+
+    .event-actions {
+        justify-content: center;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .schedule-modal-content {
+        padding: 18px;
+    }
+
+    .schedule-row {
+        padding: 13px;
+    }
+
+    .schedule-modal-header h2 {
+        font-size: 1.3rem;
+    }
+
+    .event-schedule-button {
+        font-size: 0.9rem;
+    }
+}
+
+
+/* Tablet styles (768px and below) */
+@media screen and (max-width: 768px) {
+    .events-container {
+        padding: 20px;
+    }
+
+    .events-title {
+        font-size: 2.5rem;
+    }
+
+    .event-card {
+        width: 95%;
+        min-width: unset;
+        max-width: 100%;
+        padding: 20px;
+        flex-direction: column;
+        text-align: center;
+    }
+    
+@media screen and (max-width: 480px) {
+    .schedule-modal-talk-subtitle {
+        font-size: 0.9rem;
+    }
+
+    .schedule-modal-agenda-heading {
+        font-size: 1.1rem;
+    }
+}
+
+/* ======================================
+   EVENT SCHEDULE MODAL END
+   ====================================== */
