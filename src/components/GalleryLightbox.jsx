@@ -36,10 +36,6 @@ export default function GalleryLightbox({ photos, index, setIndex }) {
                 </div>
                 <footer className="centmed-lightbox-toolbar">
                     <button type="button" onClick={() => move(-1)} aria-label="Previous image"><ChevronLeft size={22}/></button>
-                    <div className="centmed-lightbox-options">
-                        {photo.src && <button type="button" onClick={() => setZoom(v => !v)}>{zoom ? "Fit to screen" : "Actual size"}</button>}
-                        {hasCaption && <button type="button" onClick={() => setPosition(v => v === "side" ? "bottom" : "side")}>{position === "side" ? "Caption below" : "Caption beside"}</button>}
-                    </div>
                     <button type="button" onClick={() => move(1)} aria-label="Next image"><ChevronRight size={22}/></button>
                 </footer>
             </div>}
