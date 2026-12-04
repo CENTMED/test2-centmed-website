@@ -9,7 +9,7 @@ import HealthSummitCollage3 from "../assets/HealthSummit-collage3.jpeg";
 
 // Dubai Future Week
 import RafaelDiscussion from "../assets/Rafael_in_discussion - November 23, 2026 at 10.19.31.png";
-import PanelGroupPhoto from "../assets/Panel_group_photo.JPG";
+import PanelGroupPhoto from "../assets/Panel_group_photo.jpg";
 
 
 // Optional fields: title, caption, captionPosition ("side" or "bottom"), ratio.
