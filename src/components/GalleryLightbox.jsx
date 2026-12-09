@@ -1,44 +1,131 @@
-import React, { useEffect, useRef, useState } from "react";
-import { X, ChevronLeft, ChevronRight } from "lucide-react";
 
-export default function GalleryLightbox({ photos, index, setIndex }) {
+import React, { useEffect, useRef } from "react";
+import {X, ChevronLeft, ChevronRight} from "lucide-react";
+
+export default function GalleryLightbox({photos, index,setIndex}) {
     const ref = useRef(null);
     const photo = photos[index];
-    const [position, setPosition] = useState("bottom");
-    const [zoom, setZoom] = useState(false);
-    useEffect(() => {
-        setPosition(photo?.captionPosition === "side" ? "side" : "bottom");
-        setZoom(false);
-    }, [photo]);
+    const isOpen = Boolean(photo);
+
+    // Open or close the lightbox
     useEffect(() => {
         const dialog = ref.current;
-        if (index >= 0 && !dialog.open) dialog.showModal();
-        if (index < 0 && dialog.open) dialog.close();
-    }, [index]);
-    const move = (delta) => setIndex(i => (i + delta + photos.length) % photos.length);
-    const close = () => setIndex(-1);
-    const hasCaption = photo && (photo.title || photo.caption);
+        if (!dialog) return;
+        if (isOpen && !dialog.open) {
+            dialog.showModal();
+        }
+        if (!isOpen && dialog.open) {
+            dialog.close();
+        }
+    }, [isOpen]);
+
+    // Close the photograph viewer
+    const close = () => {
+        setIndex(-1);
+    };
+
+    // Navigate within the selected event
+
+    const move = (delta) => {
+        if (photos.length <= 1) return;
+        setIndex((currentIndex) => (currentIndex + delta + photos.length) % photos.length);
+    };
+
     return (
-        <dialog ref={ref} className="centmed-lightbox" aria-label="Gallery photograph viewer"
-            onClose={close} onCancel={close}
-            onClick={e => { if (e.target === e.currentTarget) close(); }}
-            onKeyDown={e => { if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); move(e.key === "ArrowLeft" ? -1 : 1); } }}>
-            {photo && <div className="centmed-lightbox-inner">
-                <header className="centmed-lightbox-toolbar">
-                    <span>{index + 1} / {photos.length}</span>
-                    <button type="button" onClick={close} aria-label="Close image" autoFocus><X size={24}/></button>
-                </header>
-                <div className={`centmed-lightbox-figure ${hasCaption && position === "side" ? "caption-side" : ""}`}>
-                    <div className={`centmed-lightbox-media ${zoom ? "actual-size" : ""}`}>
-                        {photo.src ? <img src={photo.src} alt={photo.alt || photo.title || photo.eventTitle} /> : <div className="centmed-lightbox-placeholder" style={{aspectRatio:photo.ratio || "4 / 3"}} />}
+        <dialog
+            ref={ref}
+            className="centmed-lightbox"
+            aria-label="Gallery photograph viewer"
+
+            onClose={close}
+
+            onCancel={(e) => {
+                e.preventDefault();
+                close();
+            }}
+
+            onClick={(e) => {
+                if (e.target === e.currentTarget) {
+                    close();
+                }
+            }}
+
+            onKeyDown={(e) => {
+
+                if (e.key === "ArrowLeft") {
+                    e.preventDefault();
+                    move(-1);
+                }
+
+                if (e.key === "ArrowRight") {
+                    e.preventDefault();
+                    move(1);
+                }
+
+            }}
+        >
+
+            {photo && (
+                <div className="centmed-lightbox-inner">
+                    {/* Close button */}
+                    <header className="centmed-lightbox-toolbar">
+
+                        <button
+                            type="button"
+                            onClick={close}
+                            aria-label="Close image"
+                            autoFocus
+                        >
+                            <X size={24} />
+                        </button>
+                    </header>
+                    {/* Full photograph */}
+                    <div className="centmed-lightbox-media">
+                        <img
+                            key={photo.id}
+                            src={photo.src}
+                            alt={photo.alt || photo.title || photo.eventTitle}
+                        />
                     </div>
-                    {hasCaption && <div className="centmed-lightbox-caption">{photo.title && <h3>{photo.title}</h3>}{photo.caption && <p>{photo.caption}</p>}</div>}
+                    {/* Photograph navigation and caption */}
+                    <footer className="centmed-lightbox-footer">
+                        {/* Previous photograph */}
+                        <button
+                            type="button"
+                            onClick={() => move(-1)}
+                            aria-label="Previous image"
+                            disabled={photos.length <= 1}
+                        >
+                            <ChevronLeft size={24} />
+                            <span>Previous</span>
+                        </button>
+                        {/* Centered title and caption */}
+                        <div
+                            className="centmed-lightbox-caption"
+                            aria-live="polite"
+                        >
+                            <h3>
+                                {photo.title || photo.eventTitle}
+                            </h3>
+                            {photo.caption &&photo.caption !== photo.title && ( <p>{photo.caption}</p>)}
+                            {/* Photograph counter */}
+                            <div className="centmed-lightbox-counter">
+                                Photo {index + 1} of {photos.length}
+                            </div>
+                        </div>
+                        {/* Next photograph */}
+                        <button
+                            type="button"
+                            onClick={() => move(1)}
+                            aria-label="Next image"
+                            disabled={photos.length <= 1}
+                        >
+                            <span>Next</span>
+                            <ChevronRight size={24} />
+                        </button>
+                    </footer>
                 </div>
-                <footer className="centmed-lightbox-toolbar">
-                    <button type="button" onClick={() => move(-1)} aria-label="Previous image"><ChevronLeft size={22}/></button>
-                    <button type="button" onClick={() => move(1)} aria-label="Next image"><ChevronRight size={22}/></button>
-                </footer>
-            </div>}
+            )}
         </dialog>
     );
 }
