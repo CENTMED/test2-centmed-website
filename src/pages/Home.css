@@ -1,426 +1,752 @@
-@import "./Events.css";
-
-.centmed-gallery-page {
-    color: #203445;
-}
-
-.centmed-gallery-masonry {
-    max-width: 1000px;
-    margin: 0 auto;
-    columns: 3;
-    column-gap: 20px;
-}
-
-
-/* EVENT MASONRY CARDS */
-
-.centmed-gallery-event {
-    display: inline-block;
-    width: 100%;
-    margin: 0 0 20px;
+/* Home.css */
+/* Apply background color to the entire viewport when on the home page */
+body.home-page {
+    /* background-color: #fde8ff; */
+    margin: 0;
+    /* Remove any default margin around the body */
     padding: 0;
-
-    break-inside: avoid;
-
-    background: white;
-    border: none;
-    border-radius: 15px;
-    overflow: hidden;
-
-    text-align: left;
-    font: inherit;
-
-    cursor: zoom-in;
-
-    box-shadow: 0 4px 10px #00000015;
-
-    transition:
-        transform 0.25s ease,
-        box-shadow 0.25s ease;
+    /* Remove default padding */
 }
 
-.centmed-gallery-event:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 20px #00000020;
+.home-container {
+    width: 100%;
+    overflow-x: hidden;
+    /* background-color: #fcd6ff; */
 }
 
-.centmed-gallery-event:focus-visible {
-    outline: 3px solid var(--teal, #008ca6);
-    outline-offset: 3px;
-}
-
-
-/* AUTOMATIC PHOTOGRAPH COLLAGES */
-
-.centmed-gallery-collage {
-    display: grid;
-    gap: 4px;
-    padding: 4px;
-
-    background: white;
-    overflow: hidden;
-    box-sizing: border-box;
-}
-
-.centmed-collage-image {
+/* Landing Section Styles */
+.landing-section {
     position: relative;
-
-    min-width: 0;
-    min-height: 0;
-
-    background: #d6d7db;
+    height: 100vh;
+    width: 100%;
     overflow: hidden;
-    border-radius: 5px;
 }
 
-.centmed-collage-image img {
-    display: block;
+.landing-content {
+    display: flex;
+    height: 100%;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0;
+    border-radius: 50px;
+    /* background-color: var(--purple); */
+}
 
+/* Title Container (Left Side) */
+.title-container {
+    flex: 0 0 50%;
+    display: flex;
+    flex-direction: column;
+    /* Stack elements vertically */
+    justify-content: center;
+    align-items: flex-start;
+    /* Align items to the left */
+    padding-right: 2rem;
+    margin-left: 4rem;
+}
+
+.title-container h1 {
+    font-size: 3.5rem;
+    font-weight: bold;
+    color: var(--background);
+    line-height: 1.2;
+    text-align: left;
+    position: relative;
+    margin-bottom: 0;
+    margin-top: auto;
+}
+
+.title-container .subtitle {
+    margin-top: 0;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #c5c5c5;
+    text-align: left;
+    max-width: 85%;
+    margin-bottom: auto;
+}
+
+/* Heart Animation Container (Right Side) */
+.heart-animation-container {
+    flex: 0 0 45%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: visible;
+    flex-shrink: 0;
+}
+
+/* If you need to modify the container in Home.css */
+.heart-animation-container {
+    position: relative;
+    overflow: hidden;
+    /* Changed from visible to hidden to prevent overflow */
+}
+
+
+
+/* Make the heart SVG larger */
+.heart-animation-container svg {
+    width: 100% !important;
+    height: 100% !important;
+    max-height: 100vh;
+}
+
+.heart-animation-container svg:hover {
+    cursor: pointer;
+}
+
+/* ECG Line Styles */
+.title-container h1 {
+    margin-bottom: 10px;
+    position: relative;
+}
+
+.ecg-container {
+    position: relative;
+    width: 80%;
+    height: 50px;
+    margin-top: -8px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.ecg-line {
+    position: absolute;
+    top: 0;
+    left: 0;
     width: 100%;
     height: 100%;
-
-    object-fit: cover;
-
-    transition: transform 0.3s ease;
 }
 
-.centmed-gallery-event:hover .centmed-collage-image img {
-    transform: scale(1.035);
+.ecg-line path {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    opacity: 0;
 }
 
-
-/* One photograph */
-
-.collage-single {
-    grid-template-columns: 1fr;
+/* Animation for ECG line */
+.animate-ecg path {
+    animation: drawEcg 4s ease-in-out forwards;
 }
 
+@keyframes drawEcg {
+    0% {
+        opacity: 0;
+        stroke-dashoffset: 1000;
+    }
 
-/* Two photographs */
+    10% {
+        opacity: 1;
+        stroke-dashoffset: 1000;
+    }
 
-.collage-double {
-    grid-template-columns: 1fr;
+    100% {
+        opacity: 1;
+        stroke-dashoffset: 0;
+    }
 }
 
-.collage-double .centmed-collage-image {
-    aspect-ratio: 16 / 9;
-}
-
-
-/* Three photographs */
-
-.collage-triple {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.collage-triple .centmed-collage-image:first-child {
-    grid-column: span 2;
-    aspect-ratio: 16 / 9;
-}
-
-.collage-triple .centmed-collage-image:not(:first-child) {
-    aspect-ratio: 4 / 3;
-}
-
-
-/* Four or more photographs */
-
-.collage-multiple {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.collage-multiple .centmed-collage-image {
-    aspect-ratio: 4 / 3;
-}
-
-.collage-multiple .centmed-collage-image:last-child:nth-child(odd) {
-    grid-column: span 2;
-    aspect-ratio: 16 / 9;
-}
-
-
-/* EVENT TITLE AND PHOTO COUNT */
-
-.centmed-gallery-event-info {
-    padding: 16px;
-}
-
-.centmed-gallery-event-info h3 {
-    margin: 0 0 10px;
-
-    font-size: 1rem;
-    font-weight: 600;
-    line-height: 1.5;
-
-    color: #203445;
-}
-
-.centmed-gallery-event-date {
-    margin: 0 0 12px;
-
-    color: #777;
-    font-size: 0.85rem;
-}
-
-.centmed-gallery-photo-count {
+/* SPLIT SECTION STYLES */
+.content-section {
+    min-height: 70vh;
+    width: 100%;
     display: flex;
     align-items: center;
-    gap: 7px;
+    justify-content: center;
+    padding: 2rem 0;
+    overflow: hidden;
+    /* Important to prevent horizontal scrolling during animations */
+}
 
-    color: var(--purple, #590090);
-    font-size: 0.85rem;
-    font-weight: 500;
+.split-section-content {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.split-text-container {
+    flex: 0 0 45%;
+    display: flex;
+    flex-direction: column;
+    padding: 2rem 4rem;
+}
+
+.split-svg-container {
+    flex: 0 0 45%;
+    height: 50vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.split-svg-container svg {
+    width: 70%;
+    height: 70%;
+    max-height: 40vh;
+}
+
+.block-heading {
+    font-size: 4rem;
+    position: relative;
+    margin-bottom: 1.5rem;
+}
+
+/* Teal underline using ::after */
+.block-heading::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -0.3rem;
+    width: 120px;
+    height: 4px;
+    background-color: var(--teal);
+    border-radius: 2px;
+}
+
+/* Add these to your existing Home.css file */
+
+/* Ensure the surgery icon displays correctly */
+.split-svg-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 50vh;
+    width: 100%;
+}
+
+/* Make the surgery icon bigger */
+.split-svg-container svg {
+    width: 100%;
+    height: 100%;
+    max-width: 600px;
+    max-height: 600px;
+}
+
+.block-section-text {
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+/* Button styling */
+.block-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+/* Button styling with center alignment */
+.block-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    justify-content: center;
+    /* Centers the buttons horizontally */
+    width: 100%;
+    /* Ensures the container takes full width */
+}
+
+.section-button {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    background-color: var(--purple);
+    color: white;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: 2px solid var(--purple);
+}
+
+.section-button:hover {
+    background-color: transparent;
+    color: var(--purple);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
 
-/* LIGHTBOX MODAL */
 
-.centmed-lightbox {
-    position: fixed;
-    inset: 0;
 
-    margin: auto;
+/* Add these styles to your Home.css file */
 
-    width: min(94vw, 1100px);
-    max-height: 92vh;
+/* Landing Wrapper Styles - New container with rounded border */
+.landing-wrapper {
+    width: 100%;
+    min-width: 2rem;
+    max-width: 4rem;
+    /* Increased significantly */
+    margin: 0 auto;
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 50px;
+    overflow: hidden;
+    /* border: 2px solid rgba(var(--teal)); */
+    position: relative;
+    height: 82vh;
+    /* Fixed height to ensure it's contained */
+}
 
-    padding: 0;
-    border: none;
-    border-radius: 16px;
 
-    background: white;
-    color: #203445;
-
-    overflow: auto;
+/* Update landing-section to center the wrapper and account for navbar */
+.landing-section {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 0 40px;
+    /* Top padding for navbar, bottom padding for spacing */
     box-sizing: border-box;
 
-    box-shadow: 0 20px 70px #0005;
 }
 
-.centmed-lightbox::backdrop {
-    background: #140a2dcc;
-    backdrop-filter: blur(4px);
+/* Adjust landing-content to work within the wrapper */
+.landing-content {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2rem;
+    background-color: rgb(47, 12, 109);
 }
 
-.centmed-lightbox-inner {
-    padding: 16px;
+/* Adjust title container for better fit in wrapper */
+.title-container {
+    margin-left: 2rem;
+    /* Reduced from 4rem */
+}
+
+/* Adjust heart container to fit in wrapper */
+.heart-animation-container {
+    height: 100%;
 }
 
 
-/* LIGHTBOX CLOSE BUTTON */
-
-.centmed-lightbox-toolbar {
+/* First, ensure the landing wrapper is properly sized and centered */
+.landing-wrapper {
+    width: 100%;
+    min-width: 1150px;
+    max-width: 3000px;
+    margin: 0 auto;
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 50px;
+    overflow: hidden;
+    position: relative;
+    height: 82vh;
     display: flex;
     align-items: center;
-    justify-content: flex-end;
-
-    padding: 0 0 12px;
-}
-
-.centmed-lightbox-toolbar button {
-    display: inline-flex;
-    align-items: center;
     justify-content: center;
 
-    background: #f1e8fa;
-    color: var(--purple, #590090);
-
-    border: none;
-    border-radius: 8px;
-
-    padding: 8px 12px;
-
-    cursor: pointer;
-    font: inherit;
 }
 
-.centmed-lightbox-toolbar button:hover {
-    background: #e5d6f2;
-}
-
-.centmed-lightbox-toolbar button:focus-visible {
-    outline: 3px solid var(--teal, #008ca6);
-}
-
-
-/* FULL PHOTOGRAPH DISPLAY */
-
-.centmed-lightbox-media {
-    min-width: 0;
-    max-height: 65vh;
-
-    background: #f4f4f5;
-
-    border-radius: 8px;
-    overflow: hidden;
-}
-
-.centmed-lightbox-media img {
-    display: block;
-
-    width: auto;
-    height: auto;
-
-    max-width: 100%;
-    max-height: 65vh;
-
-    object-fit: contain;
-    margin: auto;
-}
-
-
-/* LIGHTBOX FOOTER AND NAVIGATION */
-
-.centmed-lightbox-footer {
-    display: grid;
-
-    grid-template-columns:
-        minmax(0, 1fr)
-        minmax(0, 4fr)
-        minmax(0, 1fr);
-
+/* Update landing-content to be vertically centered */
+.landing-content {
+    display: flex;
+    width: 100%;
+    height: 100%;
     align-items: center;
-    gap: 12px;
-
-    padding-top: 16px;
+    /* This is already good */
+    justify-content: space-between;
+    padding: 2rem;
+    background-color: rgb(47, 12, 109);
 }
 
-.centmed-lightbox-footer button {
-    display: inline-flex;
-    align-items: center;
+/* Fix the title container to properly center its content vertically */
+.title-container {
+    flex: 0 0 50%;
+    display: flex;
+    flex-direction: column;
     justify-content: center;
-
-    gap: 5px;
-
-    background: #f1e8fa;
-    color: var(--purple, #590090);
-
-    border: none;
-    border-radius: 8px;
-
-    padding: 10px;
-
-    cursor: pointer;
-    font: inherit;
+    /* This centers content vertically */
+    align-items: flex-start;
+    padding-right: 2rem;
+    margin-left: 4rem;
+    height: 100%;
+    /* Make it full height of parent */
 }
 
-.centmed-lightbox-footer button:hover {
-    background: #e5d6f2;
+/* Remove the auto margins that might be pushing content */
+.title-container h1 {
+    font-size: 3.6rem;
+    font-weight: bold;
+    color: var(--background);
+    line-height: 1.2;
+    text-align: left;
+    position: relative;
+    margin-bottom: 10px;
+    /* Change from auto to a fixed value */
+    margin-top: 0;
+    /* Change from auto to 0 */
 }
 
-.centmed-lightbox-footer button:focus-visible {
-    outline: 3px solid var(--teal, #008ca6);
-}
+.title-container .subtitle {
 
-.centmed-lightbox-footer button:disabled {
-    opacity: 0.3;
-    cursor: default;
-}
-
-
-/* CENTERED TITLE AND CAPTION */
-
-.centmed-lightbox-caption {
-    padding: 8px 0;
-
-    text-align: center;
-    overflow-wrap: anywhere;
-}
-
-.centmed-lightbox-caption h3 {
-    margin: 0 0 8px;
-
-    color: var(--purple, #590090);
-
-    font-size: 1.2rem;
-    text-align: center;
-}
-
-.centmed-lightbox-caption p {
-    margin: 6px 0 0;
-
-    color: #596575;
-
-    font-size: 0.95rem;
+    font-size: 1.3rem;
     line-height: 1.6;
-
-    text-align: center;
-    white-space: pre-wrap;
+    color: #c5c5c5;
+    text-align: left;
+    max-width: 85%;
+    margin-bottom: 0;
+    /* Change from auto to 0 */
 }
 
 
-/* PHOTOGRAPH COUNTER */
 
-.centmed-lightbox-counter {
-    margin-top: 12px;
+/* Common styling for all section icons, regardless of whether they are SVGs or images */
+.section-icon {
+    width: 100%;
+    height: auto;
+    max-width: 630px;
 
-    color: #777;
+    border-radius: 30px;
+    /* Consistent maximum width */
+    max-height: 350px;
+    /* Consistent maximum height */
+    /* object-fit: contain; */
+    /* Ensures the image maintains its aspect ratio */
+    display: block;
+    margin: 0 auto;
+}
 
-    font-size: 0.85rem;
+/* Ensure the SVG containers use the same constraints */
+.split-svg-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: auto;
+    min-height: 350px;
+    width: 100%;
+    padding: 2rem;
+}
+
+/* Adjust the SVG icons to match the image icons */
+.split-svg-container svg {
+    width: 100%;
+    height: 100%;
+    max-width: 400px;
+    max-height: 350px;
+}
+
+
+
+
+
+/* News Carousel Styles */
+.news-carousel-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+.news-carousel-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.news-carousel-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 0 1rem;
+}
+
+.news-cards-container {
+    display: flex;
+    gap: 3rem;
+    justify-content: center;
+    width: 100%;
+}
+
+.news-card {
+    flex: 1;
+    max-width: 350px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    background-color: white;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.news-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.news-card-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.news-card-content {
+    padding: 1.25rem;
+}
+
+.news-card-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--dark-blue);
+}
+
+.news-card-subtitle {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 1rem;
+}
+
+.news-card-link {
+    display: inline-block;
+    color: var(--teal);
     font-weight: 500;
-    text-align: center;
+    text-decoration: none;
+    position: relative;
+}
+
+.news-card-link:after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -2px;
+    left: 0;
+    background-color: var(--teal);
+    transition: width 0.3s ease;
+    color: var(--teal);
+}
+
+.news-card-link:hover:after {
+    width: 100%;
+}
+
+.carousel-arrow {
+    background: var(--teal);
+    color: white;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s ease;
+}
+
+.carousel-arrow:hover {
+    background-color: var(--purple);
+}
+
+.carousel-arrow-left {
+    left: -60px;
+}
+
+.carousel-arrow-right {
+    right: -60px;
 }
 
 
-/* RESPONSIVE DESIGN — TABLETS */
-
+/* Specific adjustments for responsive design */
 @media (max-width: 768px) {
+    
+    .landing-section {
+        height: auto;
+        min-height: 100svh;
+        padding: 8rem 0 2rem; /*the first padding is responsible for the mobile top padding*/
+        box-sizing: border-box;
 
-    .centmed-gallery-masonry {
-        columns: 2;
-        column-gap: 14px;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+
+        overflow: visible;
     }
 
-    .centmed-gallery-event {
-        margin-bottom: 14px;
+    .landing-wrapper {
+        width: 95%;
+        min-width: 0;
+        height: auto;
+        min-height: 0;
+
+        margin: 0 auto;
+        border-radius: 20px;
+
+        overflow: visible;
     }
 
-    .centmed-gallery-event-info {
-        padding: 12px;
+    .landing-content {
+        width: 100%;
+        height: auto;
+
+        padding: 2rem 1.5rem;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+
+        box-sizing: border-box;
     }
 
-    .centmed-lightbox-caption h3 {
-        font-size: 1.05rem;
+    /* Mobile Loading Screen Animation Adjustments */
+
+    .ecg-container {
+        width: 90%;
+        max-width: 340px;
+        height: 55px;
+    
+        margin: 0 auto 20px;
+    
+        overflow: visible;
+    }
+    
+    .ecg-line {
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+    }
+    
+    .title-container {
+        flex: none;
+        width: 100%;
+        height: auto;
+
+        margin-left: 0;
+        padding: 0;
+
+        align-items: center;
+        text-align: center;
     }
 
-}
-
-
-/* RESPONSIVE DESIGN — MOBILE */
-
-@media (max-width: 480px) {
-
-    .centmed-gallery-masonry {
-        columns: 1;
+    .title-container h1 {
+        font-size: 2.5rem;
+        line-height: 1.15;
+        text-align: center;
+        margin-top: 0;
     }
 
-    .centmed-lightbox-inner {
-        padding: 10px;
+    .title-container .subtitle {
+        font-size: 18px;
+        line-height: 1.55;
+
+        max-width: 100%;
+        text-align: center;
+
+        margin-bottom: 1.5rem;
     }
 
-    .centmed-lightbox-footer {
-        grid-template-columns:
-            40px
-            minmax(0, 1fr)
-            40px;
+    /* Beating Heart Animation */
+    .heart-animation-container {
+        flex: none;
 
-        gap: 6px;
+        width: 100%;
+        height: auto;
+        min-height: 320px;
+
+        padding: 1rem 0;
+        margin-top: 1rem;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        box-sizing: border-box;
+        overflow: visible;
     }
 
-    .centmed-lightbox-footer button span {
+    .heart-animation-container svg {
+        width: 100% !important;
+        height: auto !important;
+
+        max-width: 320px; 
+        max-height: none;
+
+        display: block;
+        overflow: visible;
+    }
+
+    /* General Mobile Settings */
+
+    .split-svg-container {
+        min-height: 250px;
+    }
+
+    .landing-content,
+    .split-section-content {
+        flex-direction: column;
+    }
+
+    .split-text-container,
+    .split-svg-container {
+        flex: 0 0 100%;
+        padding: 1rem;
+    }
+
+    .split-svg-container {
+        height: 40vh;
+    }
+
+    .split-text-container {
+        padding: 2rem;
+    }
+
+    .block-heading {
+        font-size: 2.2rem;
+        text-align: center;
+        margin-top: 0;
+    }
+
+    .news-cards-container {
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 1rem;
+        gap: 1rem;
+    }
+
+    .news-card {
+        scroll-snap-align: center;
+        min-width: 260px;
+    }
+
+    .carousel-arrow {
         display: none;
     }
 
-    .centmed-lightbox-caption h3 {
-        font-size: 1rem;
+    .news-carousel-container {
+        padding: 1rem 0.5rem;
     }
 
-    .centmed-lightbox-caption p {
-        font-size: 0.85rem;
+    .news-card-content {
+        padding: 1rem;
     }
 
-    .centmed-lightbox-counter {
-        font-size: 0.8rem;
+    .news-card-title {
+        font-size: 1.1rem;
     }
 
+    .block-buttons {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .section-button {
+        width: fit-content;
+    }
 }
