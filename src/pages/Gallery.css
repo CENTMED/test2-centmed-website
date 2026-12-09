@@ -1,124 +1,199 @@
-
 @import "./Events.css";
-
-/* =========================================
-   GALLERY PAGE
-   ========================================= */
 
 .centmed-gallery-page {
     color: #203445;
 }
 
-.centmed-gallery-masonry,
-.centmed-gallery-groups {
+.centmed-gallery-masonry {
     max-width: 1000px;
     margin: 0 auto;
-}
-
-
-/* =========================================
-   MASONRY GALLERY
-   ========================================= */
-
-.centmed-gallery-masonry {
     columns: 3;
-    column-gap: 18px;
+    column-gap: 20px;
 }
 
-.centmed-gallery-thumb {
-    display: block;
+
+/* EVENT MASONRY CARDS */
+
+.centmed-gallery-event {
+    display: inline-block;
     width: 100%;
+    margin: 0 0 20px;
     padding: 0;
-    border: 0;
-    border-radius: 10px;
-    background: #d6d7db;
-    overflow: hidden;
-    cursor: zoom-in;
-    box-shadow: 0 3px 8px #00000012;
-    transition: transform 0.2s, box-shadow 0.2s;
-}
 
-.centmed-gallery-masonry .centmed-gallery-thumb {
     break-inside: avoid;
-    margin: 0 0 18px;
+
+    background: white;
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+
+    text-align: left;
+    font: inherit;
+
+    cursor: zoom-in;
+
+    box-shadow: 0 4px 10px #00000015;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
 }
 
-.centmed-gallery-thumb img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+.centmed-gallery-event:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px #00000020;
 }
 
-.centmed-gallery-thumb:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 14px #0002;
-}
-
-.centmed-gallery-thumb:focus-visible {
+.centmed-gallery-event:focus-visible {
     outline: 3px solid var(--teal, #008ca6);
     outline-offset: 3px;
 }
 
 
-/* =========================================
-   EVENT-BASED GALLERY
-   ========================================= */
+/* AUTOMATIC PHOTOGRAPH COLLAGES */
 
-.centmed-gallery-group {
-    background: white;
-    border-radius: 17px;
-    padding: 25px;
-    margin-bottom: 20px;
-    text-align: left;
-    box-shadow: 0 4px 8px #0000001a;
-}
-
-.centmed-gallery-group time {
-    color: #666;
-    font-size: 0.9rem;
-}
-
-.centmed-gallery-group h2 {
-    font-size: 1.4rem;
-    margin: 8px 0 18px;
-}
-
-.centmed-gallery-rule {
-    height: 1px;
-    width: 60%;
-    background: var(--teal, #008ca6);
-    margin-bottom: 20px;
-}
-
-.centmed-gallery-grid {
+.centmed-gallery-collage {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
+    gap: 4px;
+    padding: 4px;
+
+    background: white;
+    overflow: hidden;
+    box-sizing: border-box;
 }
 
-.centmed-gallery-grid .centmed-gallery-thumb {
-    aspect-ratio: 4 / 3 !important;
+.centmed-collage-image {
+    position: relative;
+
+    min-width: 0;
+    min-height: 0;
+
+    background: #d6d7db;
+    overflow: hidden;
+    border-radius: 5px;
+}
+
+.centmed-collage-image img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.3s ease;
+}
+
+.centmed-gallery-event:hover .centmed-collage-image img {
+    transform: scale(1.035);
 }
 
 
-/* =========================================
-   LIGHTBOX MODAL
-   ========================================= */
+/* One photograph */
+
+.collage-single {
+    grid-template-columns: 1fr;
+}
+
+
+/* Two photographs */
+
+.collage-double {
+    grid-template-columns: 1fr;
+}
+
+.collage-double .centmed-collage-image {
+    aspect-ratio: 16 / 9;
+}
+
+
+/* Three photographs */
+
+.collage-triple {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.collage-triple .centmed-collage-image:first-child {
+    grid-column: span 2;
+    aspect-ratio: 16 / 9;
+}
+
+.collage-triple .centmed-collage-image:not(:first-child) {
+    aspect-ratio: 4 / 3;
+}
+
+
+/* Four or more photographs */
+
+.collage-multiple {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.collage-multiple .centmed-collage-image {
+    aspect-ratio: 4 / 3;
+}
+
+.collage-multiple .centmed-collage-image:last-child:nth-child(odd) {
+    grid-column: span 2;
+    aspect-ratio: 16 / 9;
+}
+
+
+/* EVENT TITLE AND PHOTO COUNT */
+
+.centmed-gallery-event-info {
+    padding: 16px;
+}
+
+.centmed-gallery-event-info h3 {
+    margin: 0 0 10px;
+
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+
+    color: #203445;
+}
+
+.centmed-gallery-event-date {
+    margin: 0 0 12px;
+
+    color: #777;
+    font-size: 0.85rem;
+}
+
+.centmed-gallery-photo-count {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    color: var(--purple, #590090);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+
+/* LIGHTBOX MODAL */
 
 .centmed-lightbox {
     position: fixed;
     inset: 0;
+
     margin: auto;
+
     width: min(94vw, 1100px);
     max-height: 92vh;
+
     padding: 0;
-    border: 0;
+    border: none;
     border-radius: 16px;
+
     background: white;
     color: #203445;
+
     overflow: auto;
     box-sizing: border-box;
+
     box-shadow: 0 20px 70px #0005;
 }
 
@@ -132,146 +207,186 @@
 }
 
 
-/* =========================================
-   LIGHTBOX NAVIGATION AND BUTTONS
-   ========================================= */
+/* LIGHTBOX CLOSE BUTTON */
 
 .centmed-lightbox-toolbar {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 8px 0;
+    justify-content: flex-end;
+
+    padding: 0 0 12px;
 }
 
 .centmed-lightbox-toolbar button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+
     background: #f1e8fa;
     color: var(--purple, #590090);
-    border: 0;
+
+    border: none;
     border-radius: 8px;
+
     padding: 8px 12px;
+
     cursor: pointer;
     font: inherit;
+}
+
+.centmed-lightbox-toolbar button:hover {
+    background: #e5d6f2;
 }
 
 .centmed-lightbox-toolbar button:focus-visible {
     outline: 3px solid var(--teal, #008ca6);
 }
 
-.centmed-lightbox-options {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
-}
 
-
-/* =========================================
-   LIGHTBOX IMAGE DISPLAY
-   ========================================= */
-
-.centmed-lightbox-figure {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.centmed-lightbox-figure.caption-side {
-    flex-direction: row;
-    align-items: center;
-}
+/* FULL PHOTOGRAPH DISPLAY */
 
 .centmed-lightbox-media {
-    flex: 1;
     min-width: 0;
-    background: #f4f4f5;
-    border-radius: 8px;
-    overflow: auto;
     max-height: 65vh;
+
+    background: #f4f4f5;
+
+    border-radius: 8px;
+    overflow: hidden;
 }
 
 .centmed-lightbox-media img {
     display: block;
+
     width: auto;
     height: auto;
+
     max-width: 100%;
     max-height: 65vh;
+
     object-fit: contain;
     margin: auto;
 }
 
-.centmed-lightbox-media.actual-size img {
-    max-width: none;
-    max-height: none;
-    margin: 0;
+
+/* LIGHTBOX FOOTER AND NAVIGATION */
+
+.centmed-lightbox-footer {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 4fr)
+        minmax(0, 1fr);
+
+    align-items: center;
+    gap: 12px;
+
+    padding-top: 16px;
 }
 
-.centmed-lightbox-placeholder {
-    background: #d6d7db;
-    width: 100%;
-    max-height: 60vh;
+.centmed-lightbox-footer button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+
+    background: #f1e8fa;
+    color: var(--purple, #590090);
+
+    border: none;
+    border-radius: 8px;
+
+    padding: 10px;
+
+    cursor: pointer;
+    font: inherit;
+}
+
+.centmed-lightbox-footer button:hover {
+    background: #e5d6f2;
+}
+
+.centmed-lightbox-footer button:focus-visible {
+    outline: 3px solid var(--teal, #008ca6);
+}
+
+.centmed-lightbox-footer button:disabled {
+    opacity: 0.3;
+    cursor: default;
 }
 
 
-/* =========================================
-   LIGHTBOX TITLE AND CAPTION
-   ========================================= */
+/* CENTERED TITLE AND CAPTION */
 
 .centmed-lightbox-caption {
+    padding: 8px 0;
+
     text-align: center;
-    padding: 10px;
     overflow-wrap: anywhere;
 }
 
-.caption-side .centmed-lightbox-caption {
-    flex: 0 0 27%;
-}
-
 .centmed-lightbox-caption h3 {
-    text-align: center;
     margin: 0 0 8px;
+
     color: var(--purple, #590090);
+
+    font-size: 1.2rem;
+    text-align: center;
 }
 
 .centmed-lightbox-caption p {
-    text-align: center;
-    margin: 0;
-    white-space: pre-wrap;
+    margin: 6px 0 0;
+
+    color: #596575;
+
+    font-size: 0.95rem;
     line-height: 1.6;
+
+    text-align: center;
+    white-space: pre-wrap;
 }
 
 
-/* =========================================
-   RESPONSIVE DESIGN — TABLETS
-   ========================================= */
+/* PHOTOGRAPH COUNTER */
+
+.centmed-lightbox-counter {
+    margin-top: 12px;
+
+    color: #777;
+
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-align: center;
+}
+
+
+/* RESPONSIVE DESIGN — TABLETS */
 
 @media (max-width: 768px) {
 
     .centmed-gallery-masonry {
         columns: 2;
+        column-gap: 14px;
     }
 
-    .centmed-gallery-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    .centmed-gallery-event {
+        margin-bottom: 14px;
     }
 
-    .centmed-lightbox-figure.caption-side {
-        flex-direction: column;
-        align-items: stretch;
+    .centmed-gallery-event-info {
+        padding: 12px;
     }
 
-    .centmed-gallery-group {
-        padding: 16px;
+    .centmed-lightbox-caption h3 {
+        font-size: 1.05rem;
     }
+
 }
 
 
-/* =========================================
-   RESPONSIVE DESIGN — MOBILE PHONES
-   ========================================= */
+/* RESPONSIVE DESIGN — MOBILE */
 
 @media (max-width: 480px) {
 
@@ -279,11 +394,33 @@
         columns: 1;
     }
 
-    .centmed-gallery-grid {
-        grid-template-columns: 1fr;
-    }
-
     .centmed-lightbox-inner {
         padding: 10px;
     }
+
+    .centmed-lightbox-footer {
+        grid-template-columns:
+            40px
+            minmax(0, 1fr)
+            40px;
+
+        gap: 6px;
+    }
+
+    .centmed-lightbox-footer button span {
+        display: none;
+    }
+
+    .centmed-lightbox-caption h3 {
+        font-size: 1rem;
+    }
+
+    .centmed-lightbox-caption p {
+        font-size: 0.85rem;
+    }
+
+    .centmed-lightbox-counter {
+        font-size: 0.8rem;
+    }
+
 }
