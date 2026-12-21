@@ -1,91 +1,131 @@
-// Abu Dhabi Biobank Visit
-import AbudhabiBiobank26 from "../assets/AbudhabiBiobank26.jpeg";
 
-// Abu Dhabi Future Health Summit 2026
-import HealthSummitGroupPhoto from "../assets/HealthSummit26-groupphoto.jpeg";
-import HealthSummitCollage from "../assets/HealthSummit-collage.jpeg";
-import HealthSummitCollage2 from "../assets/HealthSummit-collage2.jpeg";
-import HealthSummitCollage3 from "../assets/HealthSummit-collage3.jpeg";
+// AUTOMATIC EVENT PHOTOGRAPH IMPORTS
 
-// Dubai Future Week
-import RafaelDiscussion from "../assets/Rafael_in_discussion - November 23, 2026 at 10.19.31.png";
-import PanelGroupPhoto from "../assets/Panel_group_photo.jpg";
+// Import all photographs from eventPictures
+// and its event subfolders.
 
+const eventPhotos = import.meta.glob(
+    "../assets/eventPictures/**/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}",
+    {
+        eager: true,
+        query: "?url",
+        import: "default"
+    }
+);
 
-// Optional fields: title, caption, captionPosition ("side" or "bottom"), ratio.
+const createGalleryImages = (
+    folderName,
+    eventId,
+    title,
+    caption = "",
+    ratio = "4 / 3"
+) => {
+    const folderPath = `../assets/eventPictures/${folderName}/`;
+
+    return Object.entries(eventPhotos)
+        .filter(([path]) => path.startsWith(folderPath))
+        .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))
+        .map(([path, src], index) => ({
+            id: `${eventId}-${index + 1}`,
+            src,
+            ratio,
+            title,
+            caption,
+            alt: `${title} - Photograph ${index + 1}`
+        }));
+};
+
 export const galleryData = [
-    // Abu Dhabi Biobank Visit
     {
         id: "biobank-visit-2026",
         title: "When Abu Dhabi Biobank Team Visited CENTMED",
-        images: [
-            {
-                id: "biobank-visit-1",
-                src: AbudhabiBiobank26,
-                ratio: "16 / 9",
-                title: "When Abu Dhabi Biobank Team Visited CENTMED",
-                alt: "Abu Dhabi Biobank team visiting CENTMED"
-            }
-        ]
+        images: createGalleryImages(
+            "AbuDhabiBiobank2026",
+            "biobank",
+            "When Abu Dhabi Biobank Team Visited CENTMED",
+            "",
+            "3 / 4"
+        )
     },
-    // Abu Dhabi Future Health Summit 
-    {
-        id: "health-summit-2026",
-        title: "CENTMED at the Abu Dhabi Future Health Summit 2026",
-        images: [
-            {
-                id: "health-summit-1",
-                src: HealthSummitGroupPhoto,
-                ratio: "16 / 9",
-                title: "CENTMED at the Abu Dhabi Future Health Summit 2026",
-                caption: "CENTMED researchers showcased innovative medical devices and prototypes at the NYU Abu Dhabi pavilion at ADNEC, highlighting advances in smart technology, early detection, and preventive healthcare.",
-                alt: "CENTMED researchers at the Abu Dhabi Future Health Summit 2026"
-            },
-            {
-                id: "health-summit-2",
-                src: HealthSummitCollage,
-                ratio: "4 / 3",
-                title: "CENTMED at the Abu Dhabi Future Health Summit 2026",
-                caption: "Showcasing medical innovations designed to translate laboratory research into everyday clinical practice.",
-                alt: "CENTMED exhibition highlights at the Future Health Summit"
-            },
-            {
-                id: "health-summit-3",
-                src: HealthSummitCollage2,
-                ratio: "4 / 3",
-                title: "CENTMED at the Abu Dhabi Future Health Summit 2026",
-                caption: "Advancing preventive healthcare through wearable sensors, smart medical technologies, and point-of-care diagnostic platforms.",
-                alt: "CENTMED medical technology exhibition"
-            },
-            {
-                id: "health-summit-4",
-                src: HealthSummitCollage3,
-                ratio: "4 / 3",
-                title: "CENTMED at the Abu Dhabi Future Health Summit 2026",
-                caption: "Supporting the UAE's vision for a proactive, technology-driven healthcare ecosystem through translational medical research.",
-                alt: "Highlights from the Abu Dhabi Future Health Summit 2026"
-            }
-        ]
-    },
-    // Dubai Future Week 
+
     {
         id: "dubai-future-week-2026",
         title: "CENTMED at Dubai Future Week",
-        images: [
-            {
-                id: "dubai-future-week-1",
-                src: RafaelDiscussion,
-                ratio: "4 / 3",
-                title: "CENTMED at Dubai Future Week",
-                alt: "Prof. Rafael Song participating in a discussion at Dubai Future Week"
-            },
-            {
-                id: "dubai-future-week-2",
-                src: PanelGroupPhoto,
-                ratio: "16 / 9",
-                title: "CENTMED at Dubai Future Week",
-                alt: "Dubai Future Week panel group photograph"
-            }
-        ]
+        images: createGalleryImages(
+            "DubaiFutureWeek2026",
+            "dubai-future-week",
+            'CENTMED at Dubai Future Week - CENTMED was honored to participate in a pivotal roundtable discussion focused on "The Next Human Body Chapter."',
+            "",
+            "16 / 9"
+        )
     },
+
+    {
+        id: "health-summit-2026",
+        title: "CENTMED at the Abu Dhabi Future Health Summit 2026",
+        images: createGalleryImages(
+            "FutureHealthSummit2026",
+            "health-summit",
+            "CENTMED Showcases Medical Innovations at Abu Dhabi Future Health Summit 2026!",
+            "",
+            "4 / 3"
+        )
+    },
+
+    {
+        id: "westem-career-fair-2026",
+        title: "CENTMED at the WeSTEM Research Career Fair",
+        sourceLink: "https://lnkd.in/p/gEHmPcbt",
+        images: createGalleryImages(
+            "WeSTEM2026",
+            "westem",
+            "CENTMED at the WeSTEM Research Career Fair",
+            "",
+            "4 / 3"
+        )
+    },
+
+    {
+        id: "investigators-2026",
+        title: "CENTMED All-Investigator Meeting and Research Showcase Event",
+        date: "October 26, 2026",
+        // sourceLink: "https://drive.google.com/drive/folders/1wp6GiV-S5A8A9RSHQH_6_ZFAirAzHb1u?usp=drive_link",
+        images: createGalleryImages(
+            "AllInvestigator2026",
+            "investigators",
+            "Photos from CENTMED All-Investigator Meeting and Research Showcase event",
+            "",
+            "16 / 9"
+        )
+    },
+
+    {
+        id: "tric-research-conclave-2026",
+        title: "T-RIC X IMPACT Research Conclave & ANRF Grantee Meet",
+        sourceLink: "https://www.linkedin.com/feed/update/urn:li:activity:7485051576051748864",
+        images: createGalleryImages(
+            "TRIC2026",
+            "tric",
+            "Prof. Rafael (Yong-Ak) Song representing CENTMED at the T-RIC X IMPACT Research Conclave & ANRF Grantee Meet at Sree Chitra Tirunal Institute for Medical Sciences and Technology (SCTIMST), Thiruvananthapuram",
+            "",
+            "4 / 3"
+        )
+    },
+
+    {
+        id: "advisory-board-2026",
+        title: "Inaugural CENTMED Advisory Board Meeting",
+        date: "January 8–9, 2026",
+        sourceLink: "https://www.linkedin.com/feed/update/urn:li:activity:7419099118549057537",
+        displayAtBottom: true,
+        images: createGalleryImages(
+            "AdvisoryBoard2026",
+            "advisory-board",
+            "Highlights from the inaugural CENTMED Advisory Board Meeting held on January 8–9, 2026, at NYU Abu Dhabi",
+            "",
+            "4 / 3"
+        )
+    }
 ];
+
+export default galleryData;

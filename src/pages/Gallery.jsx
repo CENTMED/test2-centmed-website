@@ -10,7 +10,6 @@ import "./Gallery.css";
 const galleryGroups = galleryData
     .map((group) => ({
         ...group,
-
         images: group.images
             .filter((photo) => photo.src)
             .map((photo) => ({
@@ -20,25 +19,34 @@ const galleryGroups = galleryData
     }))
     .filter((group) => group.images.length > 0);
 
+const mainGalleryGroups = galleryGroups.filter(
+    (group) => !group.displayAtBottom
+);
+
+const bottomGalleryGroups = galleryGroups.filter(
+    (group) => group.displayAtBottom
+);
+
 export default function Gallery() {
     const [selectedGroup, setSelectedGroup] = useState(null);
     const [index, setIndex] = useState(-1);
 
-    // Open the first photograph of the selected event
     const openGroup = (group) => {
         setSelectedGroup(group);
         setIndex(0);
     };
 
-    // Automatically generate an event collage
+    // Generate a collage based on the number of event photos
     const renderCollage = (group) => {
         const photos = group.images;
         const count = photos.length;
+
         const collageType =
             count === 1 ? "single" :
             count === 2 ? "double" :
             count === 3 ? "triple" :
             "multiple";
+
         return (
             <button
                 key={group.id}
@@ -47,10 +55,13 @@ export default function Gallery() {
                 onClick={() => openGroup(group)}
                 aria-label={`View ${count} photos from ${group.title}`}
             >
-                {/* Automatically generated collage */}
                 <div
                     className={`centmed-gallery-collage collage-${collageType}`}
-                    style={count === 1 ? {aspectRatio:photos[0].ratio || "4 / 3"}: undefined}
+                    style={
+                        count === 1
+                            ? { aspectRatio: photos[0].ratio || "4 / 3" }
+                            : undefined
+                    }
                 >
                     {photos.map((photo) => (
                         <div
@@ -67,14 +78,15 @@ export default function Gallery() {
                     ))}
                 </div>
 
-                {/* Event title and photograph count */}
                 <div className="centmed-gallery-event-info">
                     <h3>{group.title}</h3>
+
                     {group.date && (
                         <p className="centmed-gallery-event-date">
                             {group.date}
                         </p>
                     )}
+
                     <div className="centmed-gallery-photo-count">
                         <Images size={17} />
                         <span>
@@ -85,19 +97,29 @@ export default function Gallery() {
             </button>
         );
     };
-    
+
     return (
         <div className="events-container centmed-gallery-page">
             <ScrollProgress />
-            <h1 className="events-title">
-                Events
-            </h1>
+
+            <h1 className="events-title">Events</h1>
+
             <EventsTabs />
-            {/* Event-based masonry gallery */}
-            <div className="centmed-gallery-masonry">
-                {galleryGroups.map(renderCollage)}
+
+            <div
+                className="centmed-gallery-masonry"
+                data-event-count={mainGalleryGroups.length}
+            >
+                {mainGalleryGroups.map(renderCollage)}
             </div>
-            {/* Event-specific photograph viewer */}
+
+            {/* Earlier events displayed at the bottom */}
+            {bottomGalleryGroups.length > 0 && (
+                <div className="centmed-gallery-bottom">
+                    {bottomGalleryGroups.map(renderCollage)}
+                </div>
+            )}
+
             <GalleryLightbox
                 photos={selectedGroup?.images || []}
                 index={index}
