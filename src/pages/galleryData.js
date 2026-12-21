@@ -117,7 +117,6 @@ export const galleryData = [
         title: "Inaugural CENTMED Advisory Board Meeting",
         date: "January 8–9, 2026",
         sourceLink: "https://www.linkedin.com/feed/update/urn:li:activity:7419099118549057537",
-        displayAtBottom: true,
         images: createGalleryImages(
             "AdvisoryBoard2026",
             "advisory-board",

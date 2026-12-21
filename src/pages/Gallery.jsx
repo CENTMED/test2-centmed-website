@@ -19,13 +19,6 @@ const galleryGroups = galleryData
     }))
     .filter((group) => group.images.length > 0);
 
-const mainGalleryGroups = galleryGroups.filter(
-    (group) => !group.displayAtBottom
-);
-
-const bottomGalleryGroups = galleryGroups.filter(
-    (group) => group.displayAtBottom
-);
 
 export default function Gallery() {
     const [selectedGroup, setSelectedGroup] = useState(null);
@@ -101,25 +94,14 @@ export default function Gallery() {
     return (
         <div className="events-container centmed-gallery-page">
             <ScrollProgress />
-
             <h1 className="events-title">Events</h1>
-
             <EventsTabs />
-
             <div
                 className="centmed-gallery-masonry"
-                data-event-count={mainGalleryGroups.length}
+                data-event-count={galleryGroups.length}
             >
-                {mainGalleryGroups.map(renderCollage)}
+                {galleryGroups.map(renderCollage)}
             </div>
-
-            {/* Earlier events displayed at the bottom */}
-            {bottomGalleryGroups.length > 0 && (
-                <div className="centmed-gallery-bottom">
-                    {bottomGalleryGroups.map(renderCollage)}
-                </div>
-            )}
-
             <GalleryLightbox
                 photos={selectedGroup?.images || []}
                 index={index}
