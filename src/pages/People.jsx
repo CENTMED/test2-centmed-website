@@ -27,6 +27,7 @@ import AndreImage from "../assets/Andre_image.jpg";
 import NurbergenAitmukhanbetovImage from "../assets/Nurbergen_Aitmukhanbetov_image.jpg";
 import SanzharKakenovImage from "../assets/SanzharKakenov_image.jpg";
 import TheaHayekImage from "../assets/TheaHayekImage.png";
+import RumailMemonImage from "../assets/RumailMemon-headshot.jpg";
 
 import GroupPhoto from "../assets/2026-CENTMED-GroupPhoto.jpg";
 
@@ -159,6 +160,12 @@ const sections = [
                 title: "RESEARCH STAFF",
                 description: "Thea Hayek holds a Bachelor of Science in Mechanical Engineering from New York University Abu Dhabi. Her work focuses on biomedical device development, combining computational modeling and experimental validation. She is currently working on the development of a minimally invasive glaucoma drainage implant, applying computational simulations and experimental testing to characterize fluid flow and device performance to optimize the implant design and surgical integration.",
                 photo: TheaHayekImage
+            },
+            {
+                name: "Rumail Memon ",
+                title: "RESEARCH STAFF",
+                description: "Rumail Memon is a Junior Research Scientist in the Laboratory for Advanced Neuroengineering and Translational Medicine, led by Prof. Khalil Ramadi at NYU Abu Dhabi. He holds a Master of Science in Electrical Engineering from NYU Tandon School of Engineering. His work sits at the interface of electrical engineering and medicine, drawing on experience in circuit design and prototyping, 3D modeling, and fabrication. He is particularly interested in implantable and ingestible bioelectronics for neuromodulation that can move from the lab bench to patients. At CENTMED, he works on an injectable, battery-free nerve stimulator for neuropathic pain that is powered wirelessly through the skin, and is developing the wearable wristband transmitter that powers and controls the implant, bringing the device a step closer to clinical use. Previously, he designed and built electrical stimulation circuits and wearable backpack hardware for studies in freely moving rodents.",
+                photo: RumailMemonImage
             },
         ]
     },
